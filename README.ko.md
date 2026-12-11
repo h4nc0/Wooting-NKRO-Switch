@@ -1,6 +1,6 @@
 # Wooting NKRO Switch — 우팅 키보드 무한 동시 입력 전환
 
-우팅 80HE(Wooting 80HE)의 **무한 동시 입력(NKRO)**과 **호환 모드(6KRO)**를 윈도우 시스템 트레이나 단축키로 전환할 수 있습니다. 우팅 유틸리티(Wootility)에서 처음 한 번 보정하면 이후에는 Wootility를 닫은 상태에서도 현재 모드를 확인하고 변경할 수 있습니다.
+우팅 80HE(Wooting 80HE)의 **무한 동시 입력**(NKRO)과 **호환 모드**(6KRO)를 윈도우 시스템 트레이나 단축키로 전환할 수 있습니다. 우팅 유틸리티(Wootility)에서 처음 한 번 보정하면 이후에는 Wootility를 닫은 상태에서도 현재 모드를 확인하고 변경할 수 있습니다.
 
 [Windows x64 설치 파일](https://github.com/h4nc0/Wooting-NKRO-Switch/releases/download/v2.1.1-beta/Wooting-NKRO-Switch-2.1.1-beta-x64.msi) · [릴리스 및 SHA-256 확인](https://github.com/h4nc0/Wooting-NKRO-Switch/releases/tag/v2.1.1-beta) · [English](README.md)
 
