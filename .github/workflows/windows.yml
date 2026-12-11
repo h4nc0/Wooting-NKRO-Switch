@@ -1,0 +1,34 @@
+name: Windows installer
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build MSI
+        if: github.event_name != 'release'
+        shell: pwsh
+        run: ./Build.ps1
+      - name: Download published MSI and checksum
+        if: github.event_name == 'release'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release download "$env:TAG" --pattern '*.msi' --pattern SHA256SUMS.txt --dir dist
+      - name: Verify package
+        shell: pwsh
+        run: ./Test-Package.ps1
+      - name: Test installation and removal on disposable runner
+        shell: pwsh
+        run: ./Test-Install.ps1 -DisposableAccount
