@@ -1,10 +1,14 @@
 # Wooting NKRO Switch
 
-Switch between N-key rollover and Compatibility Mode from the Windows system tray. Check the current mode without opening Wootility. This unofficial **2.1.1 beta** targets Windows x64. It is an independent project and is not endorsed by Wooting.
+Toggle **NKRO (N-key rollover)** and **6KRO (Compatibility Mode)** on your Wooting 80HE from the Windows system tray or with a keyboard shortcut. After you calibrate with Wootility, you can close it and use the tray icon to check or change modes.
 
 **[Download the x64 installer](https://github.com/h4nc0/Wooting-NKRO-Switch/releases/download/v2.1.1-beta/Wooting-NKRO-Switch-2.1.1-beta-x64.msi)** · [Release notes and checksum](https://github.com/h4nc0/Wooting-NKRO-Switch/releases/tag/v2.1.1-beta) · [한국어 안내](README.ko.md)
 
-## Install
+<img src="tray-modes.png" alt="Wooting 80HE tray icons for NKRO in green and 6KRO Compatibility Mode in orange" width="580">
+
+This unofficial **2.1.1 beta** is independent of Wooting. The installer is unsigned.
+
+## Install on Windows 10 or 11 (x64)
 
 1. Use a Windows 10 or 11 x64 PC with .NET Framework 4.8 and a supported Wooting keyboard. Have [Wootility](https://wootility.io/) available for initial setup. The 80HE is the reference model. Model detection alone does not guarantee firmware compatibility.
 2. If you use a portable copy, turn off **Start in the tray when I sign in** in that copy, then choose **Exit** in its tray menu. Close other instances before installing.
@@ -17,19 +21,22 @@ To verify the download, open PowerShell in the download folder and run this comm
 Get-FileHash .\Wooting-NKRO-Switch-2.1.1-beta-x64.msi -Algorithm SHA256
 ```
 
-## Set up your keyboard
+## How to switch Wooting Compatibility Mode on or off
 
 1. Connect the keyboard by USB. Select it in the utility. Click **Refresh** if it is missing.
 2. Open the same keyboard in Wootility. Click **Calibrate** in the utility. Follow the two prompts in the order shown. **Compatibility Mode ON means NKRO OFF**, and vice versa. Wait for the keyboard to reconnect and the display to update after each change.
 3. Close Wootility when calibration completes. Choose **NKRO ON** or **NKRO OFF** in the window or tray menu. Allow the keyboard to reconnect before making another change. Avoid switching while active input is essential.
-4. Optional shortcut — in Wootility, map the F10 key on your Fn layer to **F24**. The app listens for F24 globally while the shortcut is active. Fn + F10 works only if the keyboard sends F24. Close other apps using F24 if registration fails.
-5. Select **Start in the tray when I sign in** if desired. **Hide to tray** keeps the utility running. **Exit** closes it.
+4. Select **Start in the tray when I sign in** if desired. **Hide to tray** keeps the utility running. **Exit** closes it.
 
 | Tray icon | Meaning |
 | --- | --- |
 | Green NKRO | N-key rollover enabled |
 | Orange 6KRO | NKRO disabled, Compatibility Mode enabled |
 | Gray NKRO | Current state unknown. Check connection and calibration. |
+
+### How to toggle NKRO with Fn + F10
+
+In Wootility, open the Fn layer and assign **F24** to the **F10** key. Close Wootility and press **Fn + F10** while the utility is running. The tray icon changes when the keyboard reconnects. The utility listens for F24 globally, so you can also assign F24 to a different key. If the shortcut is unavailable, check whether another app is using F24.
 
 ## Troubleshooting
 
