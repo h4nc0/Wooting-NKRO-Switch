@@ -1,8 +1,20 @@
 # Windows package checks
 
-Run `.\Build.ps1` and `.\Test-Package.ps1` in 64-bit PowerShell on Windows with Windows Installer available. The second script checks the MSI without installing the application. MakeCab, the Windows Installer COM interface and .NET Framework are required.
+## Local checks without installing
 
-For a full install test, use a **disposable Windows x64 VM** with a fresh user account. Run `.\Test-Install.ps1 -DisposableAccount`. The script installs and removes the MSI, checks the application hash and shortcut, simulates the app's sign-in setting and verifies that an unrelated file survives uninstall. It never sends keyboard commands. Do not run it in an everyday account.
+Use 64-bit PowerShell on Windows with Windows Installer, MakeCab and the .NET Framework 4.8 C# compiler. Run `.\Build.ps1` and `.\Test-Package.ps1`. The second script evaluates the install, repair, upgrade removal and final uninstall conditions against the actual MSI. It checks the shared upgrade identity, package metadata, Start menu shortcut and tray icons.
+
+[Test-Startup.cs](Test-Startup.cs) compiles with the same [Startup.cs](Startup.cs) that the MSI uses. It creates real shortcuts under a private temporary directory, with simulated registry values and Windows overrides. It covers twelve successive file replacements, the missing portable folder case, disabled and unknown Windows states, duplicate registrations, conflicting changes and unrelated commands. It never modifies the user's sign-in settings.
+
+## Installation tests
+
+Run `.\Test-Install.ps1 -DisposableAccount` only on a disposable Windows x64 VM with a clean account and network access. GitHub Actions runs it on an isolated Windows runner. The script downloads the original 2.1.1 beta MSI from this repository and verifies its pinned SHA-256 before executing it. It checks a direct upgrade, two consecutive major upgrades using an intermediate test-only package, a repair with startup on and off, fresh installation, a live portable copy, calibration retention and final removal. The intermediate package uses the current payload with synthetic version metadata. Never publish the test directory. No test sends keyboard commands.
+
+## Future releases
+
+- Update the app's three-part version and the pinned executable SHA-256. Keep the file name, installation directory, component ID and UpgradeCode stable. The build derives the ProductCode and package version from the executable. Increase the version for every release, including hotfixes.
+- Include the matching startup code with the app and installer. Update both download links and release notes. Run both test stages and check the published asset job before recommending an update.
+- Publish only the new version's MSI and its `SHA256SUMS.txt`. Never replace assets on an existing release.
 
 ## Manual release checklist
 

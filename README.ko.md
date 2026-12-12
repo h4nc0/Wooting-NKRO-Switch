@@ -2,20 +2,20 @@
 
 우팅 80HE(Wooting 80HE)의 **무한 동시 입력**(NKRO)과 **호환 모드**(6KRO)를 윈도우 시스템 트레이나 단축키로 전환할 수 있습니다. 우팅 유틸리티(Wootility)에서 처음 한 번 보정하면 이후에는 Wootility를 닫은 상태에서도 현재 모드를 확인하고 변경할 수 있습니다.
 
-[Windows x64 설치 파일](https://github.com/h4nc0/Wooting-NKRO-Switch/releases/download/v2.1.1-beta/Wooting-NKRO-Switch-2.1.1-beta-x64.msi) · [릴리스 및 SHA-256 확인](https://github.com/h4nc0/Wooting-NKRO-Switch/releases/tag/v2.1.1-beta) · [English](README.md)
+[Windows x64 설치 파일](https://github.com/h4nc0/Wooting-NKRO-Switch/releases/download/v2.1.4-beta/Wooting-NKRO-Switch-2.1.4-beta-x64.msi) · [릴리스 및 SHA-256 확인](https://github.com/h4nc0/Wooting-NKRO-Switch/releases/tag/v2.1.4-beta) · [English](README.md)
 
 <img src="tray-modes.png" alt="우팅 80HE의 녹색 NKRO 아이콘과 주황색 호환 모드 6KRO 아이콘" width="580">
 
-Wooting과 별개로 개발한 비공식 **2.1.1 베타** 버전입니다. 설치 파일에는 디지털 서명이 없습니다.
+Wooting과 별개로 개발한 비공식 **2.1.4 베타** 버전입니다. 설치 파일에는 디지털 서명이 없습니다.
 
 ## 윈도우 10·11 설치 방법 (x64)
 
 1. Windows 10 또는 11 x64, .NET Framework 4.8, 호환되는 Wooting 키보드가 필요합니다. 80HE를 기준으로 제작했으며 모델과 펌웨어에 따라 지원 여부가 다릅니다.
-2. 기존 휴대용 버전을 사용한다면 **Start in the tray when I sign in**을 해제한 뒤 알림 영역 메뉴에서 **Exit**를 선택합니다.
+2. 알림 영역에서 **Exit**를 선택해 실행 중인 앱을 종료합니다. MSI로 설치한 버전을 업데이트할 때는 자동 실행 설정을 그대로 둡니다. 실행 가능한 휴대용 버전에서 설치형으로 옮길 때만 기존 앱의 자동 실행을 해제한 뒤 종료합니다.
 3. 릴리스의 **Assets**에서 MSI 파일과 `SHA256SUMS.txt`를 받습니다. 설치 파일은 디지털 서명이 없습니다. 다운로드 폴더에서 PowerShell을 열고 아래 명령으로 확인한 해시 전체를 대조합니다. 설치가 차단되면 보안 설정을 변경하지 말고 관리자에게 문의합니다.
 
 ```powershell
-Get-FileHash .\Wooting-NKRO-Switch-2.1.1-beta-x64.msi -Algorithm SHA256
+Get-FileHash .\Wooting-NKRO-Switch-2.1.4-beta-x64.msi -Algorithm SHA256
 ```
 
 4. MSI 파일을 두 번 클릭하고 **Install**을 선택합니다. 현재 사용자 계정의 `%LOCALAPPDATA%\NKRO\`에 설치됩니다. 시작 메뉴에서 **Wooting NKRO Switch**를 실행합니다. 다운로드 폴더의 파일은 삭제하지 않습니다.
@@ -37,8 +37,17 @@ Get-FileHash .\Wooting-NKRO-Switch-2.1.1-beta-x64.msi -Algorithm SHA256
 
 Wootility에서 Fn 레이어를 열고 **F10** 키에 **F24**를 지정합니다. Wootility를 닫고 Wooting NKRO Switch가 실행 중인 상태에서 **Fn + F10**을 누릅니다. 키보드가 다시 연결되면 트레이 아이콘이 바뀝니다. 유틸리티는 F24 신호를 인식하므로 다른 키에 F24를 지정해도 됩니다. 단축키가 작동하지 않으면 다른 프로그램이 F24를 사용 중인지 확인합니다.
 
+## 업데이트와 자동 실행
+
+2.1.1에서 바로 업데이트할 수 있습니다. 알림 영역에서 **Exit**를 선택한 뒤 같은 Windows 계정에서 새 MSI를 실행합니다. 기존 버전은 같은 경로에서 교체되므로 먼저 제거할 필요가 없습니다.
+
+- 처음 설치하면 자동 실행은 꺼져 있습니다. 업데이트할 때는 기존 설정을 유지합니다. 앱은 시작프로그램 폴더의 바로 가기와 구버전의 레지스트리 항목을 모두 확인합니다.
+- 정상적인 바로 가기는 그대로 유지하고 같은 설치본을 가리키는 중복 항목을 정리합니다. 기존 레지스트리 항목만 활성화되어 있다면 새 바로 가기의 대상과 실행 인수를 확인한 뒤 기존 항목을 제거합니다.
+- 항목 이름, 실행 파일 이름, `/tray` 인수가 일치하고 로컬 고정 드라이브에서 기존 파일이 사라진 경우에만 끊어진 항목을 정리합니다. 끊어진 항목만 남아 있으면 자동 실행을 켜지 않습니다. 실행 가능한 다른 설치본, 별도 명령, 접근할 수 없는 경로는 유지합니다.
+- Windows에서 자동 실행을 차단했다면 **설정 > 앱 > 시작프로그램**에서 변경합니다. 휴대용 버전이 여전히 자동으로 실행되면 해당 버전에서 먼저 자동 실행을 해제하고 설치형 앱에서 다시 설정합니다.
+
 ## 문제 해결과 제거
 
 - 키보드가 인식되지 않으면 USB 연결을 확인하고 **Refresh**를 누릅니다. 전환이 비활성화되면 Wootility에서 설정을 확인하고 다시 보정합니다. 지원하지 않는 경우 Wootility에서 직접 설정합니다.
 - 보정을 중단했다면 현재 모드를 Wootility에서 확인합니다. **Copy diagnostics**로 복사한 내용을 공개하기 전에 기기 식별 정보와 개인정보를 확인합니다.
-- 업데이트하거나 제거하기 전에 알림 영역 메뉴에서 **Exit**를 선택합니다. Windows 설정의 **앱**에서 **Wooting NKRO Switch**를 찾아 제거합니다. 키보드 설정과 `%LOCALAPPDATA%\Wooting-NKRO-Switch\v2`의 보정 정보는 유지됩니다.
+- 제거하기 전에 알림 영역 메뉴에서 **Exit**를 선택합니다. Windows 설정의 **앱**에서 **Wooting NKRO Switch**를 찾아 제거합니다. 제거할 때 해당 설치본을 가리키는 자동 실행 항목도 정리합니다. 키보드 설정과 `%LOCALAPPDATA%\Wooting-NKRO-Switch\v2`의 보정 정보는 유지됩니다.

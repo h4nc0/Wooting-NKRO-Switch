@@ -2,9 +2,9 @@
 
 Use **Fn + F10** to switch your Wooting 80HE between **NKRO (N-key rollover)** and **6KRO (Compatibility Mode)** on Windows. This shortcut requires a custom F24 mapping and the calibrated utility running in the system tray. You can also switch modes from the tray menu without mapping a key.
 
-**[Download the x64 installer](https://github.com/h4nc0/Wooting-NKRO-Switch/releases/download/v2.1.1-beta/Wooting-NKRO-Switch-2.1.1-beta-x64.msi)** · [Release notes and checksum](https://github.com/h4nc0/Wooting-NKRO-Switch/releases/tag/v2.1.1-beta) · [한국어 안내](README.ko.md)
+**[Download the x64 installer](https://github.com/h4nc0/Wooting-NKRO-Switch/releases/download/v2.1.4-beta/Wooting-NKRO-Switch-2.1.4-beta-x64.msi)** · [Release notes and checksum](https://github.com/h4nc0/Wooting-NKRO-Switch/releases/tag/v2.1.4-beta) · [한국어 안내](README.ko.md)
 
-This unofficial **2.1.1 beta** is independent of Wooting. The installer is unsigned.
+This unofficial **2.1.4 beta** is independent of Wooting. The installer is unsigned.
 
 <a id="how-to-toggle-nkro-with-fn--f10"></a>
 
@@ -21,14 +21,14 @@ The utility listens for **F24** globally. You can map another key to F24 instead
 ## Install on Windows 10 or 11 (x64)
 
 1. Use a Windows 10 or 11 x64 PC with .NET Framework 4.8 and a supported Wooting keyboard. Have [Wootility](https://wootility.io/) available for initial setup. The 80HE is the reference model. Model detection alone does not guarantee firmware compatibility.
-2. If you use a portable copy, turn off **Start in the tray when I sign in** in that copy, then choose **Exit** in its tray menu. Close other instances before installing.
+2. Exit the tray app before installing. If you already use the MSI, leave its sign-in setting as it is. If you are switching from a **working portable copy**, turn off startup in that copy before exiting it, then enable startup in the installed app if desired.
 3. Download the **.msi** under **Assets**. The package is unsigned. Check the source and SHA-256 before opening it. If Windows or your organization blocks installation, stop and check with your administrator.
 4. Double-click the MSI and choose **Install**. It installs for your Windows account in `%LOCALAPPDATA%\NKRO\`. Open **Wooting NKRO Switch** from Start. The installer leaves other copies and your Downloads folder alone.
 
 To verify the download, open PowerShell in the download folder and run this command. Compare the entire hash with `SHA256SUMS.txt` from the same release.
 
 ```powershell
-Get-FileHash .\Wooting-NKRO-Switch-2.1.1-beta-x64.msi -Algorithm SHA256
+Get-FileHash .\Wooting-NKRO-Switch-2.1.4-beta-x64.msi -Algorithm SHA256
 ```
 
 ## How to switch Wooting Compatibility Mode on or off
@@ -53,11 +53,22 @@ Get-FileHash .\Wooting-NKRO-Switch-2.1.1-beta-x64.msi -Algorithm SHA256
 
 ## Update or remove
 
-Exit the app first. Install a newer MSI to update. To uninstall, open **Settings > Apps**, find **Wooting NKRO Switch** and choose **Uninstall**. Keyboard configuration and calibration data under `%LOCALAPPDATA%\Wooting-NKRO-Switch\v2` are retained. Uninstalling does not reset the keyboard. Restore the desired mode in Wootility if needed.
+Choose **Exit** in the tray and run the new MSI under the same Windows account. You can upgrade directly from 2.1.1. The installer keeps the same folder and replaces the old version. You do not need to uninstall first.
+
+### What happens to startup?
+
+- A new installation starts with sign-in off. An upgrade preserves the existing setting. The checkbox recognizes both the app’s Startup folder shortcut and its older registry entry.
+- Setup keeps a valid shortcut and removes duplicate tray commands for the same installation. If only the older registry entry is active, setup verifies the replacement shortcut before removing that entry. Windows startup restrictions take priority.
+- Setup removes broken entries only when the name, executable and `/tray` argument match and the old target is missing on a local fixed drive. A broken entry alone never turns on startup. Other live copies, custom commands and inaccessible locations are left alone.
+- If Windows disabled the app, use **Settings > Apps > Startup** to enable it. If an old portable copy still exists, turn off startup in that copy before enabling it here.
+
+### Uninstall
+
+Choose **Exit** in the tray. Open **Settings > Apps**, find **Wooting NKRO Switch** and choose **Uninstall**. The uninstaller removes the sign-in entries that point to the installed app. Keyboard configuration and calibration data under `%LOCALAPPDATA%\Wooting-NKRO-Switch\v2` are retained. Uninstalling does not reset the keyboard. Restore the desired mode in Wootility if needed.
 
 ## Build and test
 
-This repository packages the precompiled x64 application. The original application C# source is not included. `Build.ps1` creates the MSI using Windows Installer and MakeCab. `build_icons.py` documents the separate icon generation step for the original, unmodified 2.1.1 binary. It is not needed to build the MSI.
+The x64 app is precompiled. [Startup.cs](Startup.cs) contains the sign-in logic used by the app and the installer. The rest of the app source is private. `Build.ps1` checks the app hash, compiles the startup helper and builds the MSI with Windows Installer and MakeCab. `build_icons.py` documents the earlier 2.1.1 icons.
 
 ```powershell
 .\Build.ps1
